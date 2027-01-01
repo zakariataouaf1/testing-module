@@ -1,0 +1,29 @@
+# Build
+target/
+*.class
+*.log
+
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vault_pass
+
+# IDE and system
+.idea/
+.vscode/
+*.iml
+.settings/
+.classpath
+.project
+.DS_Store
+
+# Test reports
+node_modules/
+newman/
+
+# Local team notes
+handoff/
+PUSH_STEPS.md
