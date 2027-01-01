@@ -1,5 +1,6 @@
 package com.stockflow.product;
 
+import com.stockflow.common.ConflictException;
 import com.stockflow.supplier.Supplier;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -49,6 +50,22 @@ public class Product {
         this.unitPrice = request.unitPrice();
         this.criticalThreshold = request.criticalThreshold();
         this.supplier = newSupplier;
+    }
+
+    public void addStock(int quantity) {
+        this.stockQuantity = Math.addExact(stockQuantity, quantity);
+    }
+
+    public void removeStock(int quantity) {
+        if (quantity > stockQuantity) {
+            throw new ConflictException("Not enough stock for " + sku
+                    + ": requested " + quantity + ", available " + stockQuantity);
+        }
+        this.stockQuantity -= quantity;
+    }
+
+    public boolean isBelowThreshold() {
+        return stockQuantity < criticalThreshold;
     }
 
     public Long getId() {
